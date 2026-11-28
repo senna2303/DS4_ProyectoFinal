@@ -23,6 +23,7 @@ def init_db() -> None:
                 fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
             );
 
+            -- indexado: 0 = pendiente, 1 = indexado con éxito, 2 = sin texto / error
             CREATE TABLE IF NOT EXISTS documentos (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 url_origen TEXT UNIQUE NOT NULL,
@@ -39,6 +40,17 @@ def init_db() -> None:
                 numero_pagina INTEGER,
                 texto_original TEXT NOT NULL,
                 texto_normalizado TEXT NOT NULL,
+                FOREIGN KEY (documento_id) REFERENCES documentos(id) ON DELETE CASCADE
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_fragmentos_doc
+                ON fragmentos(documento_id);
+
+            -- PDFs cuyo texto no pudo extraerse (escaneados, dañados, cifrados...)
+            CREATE TABLE IF NOT EXISTS errores_indexado (
+                documento_id INTEGER PRIMARY KEY,
+                motivo TEXT NOT NULL,
+                fecha TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (documento_id) REFERENCES documentos(id) ON DELETE CASCADE
             );
         """)
