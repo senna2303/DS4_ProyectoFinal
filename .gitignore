@@ -1,0 +1,22 @@
+# Entornos virtuales de Python
+.venv/
+venv/
+env/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# Base de datos SQLite y archivos temporales WAL
+*.db
+*.db-wal
+*.db-shm
+
+# Ignorar los PDFs descargados, pero conservar la carpeta vacía
+data/pdfs/*
+!data/pdfs/.gitkeep
+
+# Archivos locales del editor y sistema
+.vscode/
+.idea/
+.DS_Store
