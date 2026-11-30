@@ -113,7 +113,7 @@ scraper/crawler.py      Recorrido de páginas y localización de PDFs
 scraper/downloader.py   Descarga segura de PDFs y registro en la base
 indexer/indexador.py    Extracción de texto, fragmentación e índice
 indexer/normalizador.py Normalización de texto compartida con el buscador
-templates/index.html    Interfaz (Bootstrap)
+templates/index.html    Interfaz (Bootstrap, modo oscuro)
 data/actas.db           Base de datos SQLite (no se sube a Git)
 data/pdfs/              PDFs descargados (no se suben a Git)
 ```
@@ -202,7 +202,8 @@ coincidencias, cuando la consulta está vacía y cuando el índice aún no se ha
 
 ## Extras implementados
 
-- Interfaz con Bootstrap 5, adaptable a móviles, con indicadores de coincidencia exacta o aproximada.
+- Interfaz con Bootstrap 5 en modo oscuro, adaptable a móviles, con indicador y barra de similitud
+  (coincidencia exacta o aproximada), resumen del índice y un indicador de carga mientras se busca.
 - Resaltado de la coincidencia dentro del texto original.
 - Reintentos con espera creciente y escritura atómica de PDFs.
 - Reporte de PDFs sin texto extraíble (`fallidos`).
@@ -222,4 +223,6 @@ coincidencias, cuando la consulta está vacía y cuando el índice aún no se ha
 - **Dependencia del sitio**: el filtro de páginas relevantes está pensado para la estructura
   actual del sitio de la facultad. Otro sitio puede requerir ajustar las palabras clave.
 - Solo se descargan archivos cuya URL termina en `.pdf`.
+- La interfaz carga Bootstrap, los iconos y la fuente Inter desde un CDN, por lo que necesita
+  conexión a internet para verse con estilos; el buscador en sí funciona sin conexión.
 - El servidor de Flask es el de desarrollo; no está pensado para producción.
